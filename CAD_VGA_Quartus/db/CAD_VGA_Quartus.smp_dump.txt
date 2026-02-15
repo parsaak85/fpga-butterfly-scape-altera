@@ -1,0 +1,7 @@
+
+State Machine - |CAD_VGA_Quartus|VGA_Square:VGA_SQ|game_state
+Name game_state.LOSE game_state.WIN game_state.PLAYING game_state.INIT 
+game_state.INIT 0 0 0 0 
+game_state.PLAYING 0 0 1 1 
+game_state.WIN 0 1 0 1 
+game_state.LOSE 1 0 0 1 

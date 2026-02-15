@@ -1,0 +1,708 @@
+Analysis & Synthesis report for CAD_VGA_Quartus
+Wed Feb 11 01:00:18 2026
+Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Analysis & Synthesis Summary
+  3. Analysis & Synthesis Settings
+  4. Parallel Compilation
+  5. Analysis & Synthesis Source Files Read
+  6. Analysis & Synthesis Resource Usage Summary
+  7. Analysis & Synthesis Resource Utilization by Entity
+  8. Analysis & Synthesis DSP Block Usage Summary
+  9. State Machine - |CAD_VGA_Quartus|VGA_Square:VGA_SQ|game_state
+ 10. Logic Cells Representing Combinational Loops
+ 11. Registers Removed During Synthesis
+ 12. General Register Statistics
+ 13. Inverted Register Statistics
+ 14. Multiplexer Restructuring Statistics (Restructuring Performed)
+ 15. Parameter Settings for Inferred Entity Instance: VGA_Square:VGA_SQ|lpm_divide:Mod0
+ 16. Post-Synthesis Netlist Statistics for Top Partition
+ 17. Elapsed Time Per Partition
+ 18. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++-----------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                      ;
++---------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status     ; Successful - Wed Feb 11 01:00:18 2026           ;
+; Quartus Prime Version           ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
+; Revision Name                   ; CAD_VGA_Quartus                                 ;
+; Top-level Entity Name           ; CAD_VGA_Quartus                                 ;
+; Family                          ; Cyclone V                                       ;
+; Logic utilization (in ALMs)     ; N/A                                             ;
+; Total registers                 ; 234                                             ;
+; Total pins                      ; 134                                             ;
+; Total virtual pins              ; 0                                               ;
+; Total block memory bits         ; 0                                               ;
+; Total DSP Blocks                ; 69                                              ;
+; Total HSSI RX PCSs              ; 0                                               ;
+; Total HSSI PMA RX Deserializers ; 0                                               ;
+; Total HSSI TX PCSs              ; 0                                               ;
+; Total HSSI PMA TX Serializers   ; 0                                               ;
+; Total PLLs                      ; 0                                               ;
+; Total DLLs                      ; 0                                               ;
++---------------------------------+-------------------------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Settings                                                                                             ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Option                                                                          ; Setting            ; Default Value      ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+; Device                                                                          ; 5CEBA4F23C7        ;                    ;
+; Top-level entity name                                                           ; CAD_VGA_Quartus    ; CAD_VGA_Quartus    ;
+; Family name                                                                     ; Cyclone V          ; Cyclone V          ;
+; VHDL Show LMF Mapping Messages                                                  ; Off                ;                    ;
+; VHDL Version                                                                    ; VHDL_2008          ; VHDL_1993          ;
+; Use smart compilation                                                           ; Off                ; Off                ;
+; Enable parallel Assembler and Timing Analyzer during compilation                ; On                 ; On                 ;
+; Enable compact report table                                                     ; Off                ; Off                ;
+; Restructure Multiplexers                                                        ; Auto               ; Auto               ;
+; MLAB Add Timing Constraints For Mixed-Port Feed-Through Mode Setting Don't Care ; Off                ; Off                ;
+; Create Debugging Nodes for IP Cores                                             ; Off                ; Off                ;
+; Preserve fewer node names                                                       ; On                 ; On                 ;
+; Intel FPGA IP Evaluation Mode                                                   ; Enable             ; Enable             ;
+; Verilog Version                                                                 ; Verilog_2001       ; Verilog_2001       ;
+; State Machine Processing                                                        ; Auto               ; Auto               ;
+; Safe State Machine                                                              ; Off                ; Off                ;
+; Extract Verilog State Machines                                                  ; On                 ; On                 ;
+; Extract VHDL State Machines                                                     ; On                 ; On                 ;
+; Ignore Verilog initial constructs                                               ; Off                ; Off                ;
+; Iteration limit for constant Verilog loops                                      ; 5000               ; 5000               ;
+; Iteration limit for non-constant Verilog loops                                  ; 250                ; 250                ;
+; Add Pass-Through Logic to Inferred RAMs                                         ; On                 ; On                 ;
+; Infer RAMs from Raw Logic                                                       ; On                 ; On                 ;
+; Parallel Synthesis                                                              ; On                 ; On                 ;
+; DSP Block Balancing                                                             ; Auto               ; Auto               ;
+; NOT Gate Push-Back                                                              ; On                 ; On                 ;
+; Power-Up Don't Care                                                             ; On                 ; On                 ;
+; Remove Redundant Logic Cells                                                    ; Off                ; Off                ;
+; Remove Duplicate Registers                                                      ; On                 ; On                 ;
+; Ignore CARRY Buffers                                                            ; Off                ; Off                ;
+; Ignore CASCADE Buffers                                                          ; Off                ; Off                ;
+; Ignore GLOBAL Buffers                                                           ; Off                ; Off                ;
+; Ignore ROW GLOBAL Buffers                                                       ; Off                ; Off                ;
+; Ignore LCELL Buffers                                                            ; Off                ; Off                ;
+; Ignore SOFT Buffers                                                             ; On                 ; On                 ;
+; Limit AHDL Integers to 32 Bits                                                  ; Off                ; Off                ;
+; Optimization Technique                                                          ; Balanced           ; Balanced           ;
+; Carry Chain Length                                                              ; 70                 ; 70                 ;
+; Auto Carry Chains                                                               ; On                 ; On                 ;
+; Auto Open-Drain Pins                                                            ; On                 ; On                 ;
+; Perform WYSIWYG Primitive Resynthesis                                           ; Off                ; Off                ;
+; Auto ROM Replacement                                                            ; On                 ; On                 ;
+; Auto RAM Replacement                                                            ; On                 ; On                 ;
+; Auto DSP Block Replacement                                                      ; On                 ; On                 ;
+; Auto Shift Register Replacement                                                 ; Auto               ; Auto               ;
+; Allow Shift Register Merging across Hierarchies                                 ; Auto               ; Auto               ;
+; Auto Clock Enable Replacement                                                   ; On                 ; On                 ;
+; Strict RAM Replacement                                                          ; Off                ; Off                ;
+; Allow Synchronous Control Signals                                               ; On                 ; On                 ;
+; Force Use of Synchronous Clear Signals                                          ; Off                ; Off                ;
+; Auto Resource Sharing                                                           ; Off                ; Off                ;
+; Allow Any RAM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any ROM Size For Recognition                                              ; Off                ; Off                ;
+; Allow Any Shift Register Size For Recognition                                   ; Off                ; Off                ;
+; Use LogicLock Constraints during Resource Balancing                             ; On                 ; On                 ;
+; Ignore translate_off and synthesis_off directives                               ; Off                ; Off                ;
+; Timing-Driven Synthesis                                                         ; On                 ; On                 ;
+; Report Parameter Settings                                                       ; On                 ; On                 ;
+; Report Source Assignments                                                       ; On                 ; On                 ;
+; Report Connectivity Checks                                                      ; On                 ; On                 ;
+; Ignore Maximum Fan-Out Assignments                                              ; Off                ; Off                ;
+; Synchronization Register Chain Length                                           ; 3                  ; 3                  ;
+; Power Optimization During Synthesis                                             ; Normal compilation ; Normal compilation ;
+; HDL message level                                                               ; Level2             ; Level2             ;
+; Suppress Register Optimization Related Messages                                 ; Off                ; Off                ;
+; Number of Removed Registers Reported in Synthesis Report                        ; 5000               ; 5000               ;
+; Number of Swept Nodes Reported in Synthesis Report                              ; 5000               ; 5000               ;
+; Number of Inverted Registers Reported in Synthesis Report                       ; 100                ; 100                ;
+; Clock MUX Protection                                                            ; On                 ; On                 ;
+; Auto Gated Clock Conversion                                                     ; Off                ; Off                ;
+; Block Design Naming                                                             ; Auto               ; Auto               ;
+; SDC constraint protection                                                       ; Off                ; Off                ;
+; Synthesis Effort                                                                ; Auto               ; Auto               ;
+; Shift Register Replacement - Allow Asynchronous Clear Signal                    ; On                 ; On                 ;
+; Pre-Mapping Resynthesis Optimization                                            ; Off                ; Off                ;
+; Analysis & Synthesis Message Level                                              ; Medium             ; Medium             ;
+; Disable Register Merging Across Hierarchies                                     ; Auto               ; Auto               ;
+; Resource Aware Inference For Block RAM                                          ; On                 ; On                 ;
+; Automatic Parallel Synthesis                                                    ; On                 ; On                 ;
+; Partial Reconfiguration Bitstream ID                                            ; Off                ; Off                ;
++---------------------------------------------------------------------------------+--------------------+--------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 12          ;
+; Maximum allowed            ; 6           ;
+;                            ;             ;
+; Average used               ; 1.05        ;
+; Maximum used               ; 6           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   1.1%      ;
+;     Processor 3            ;   1.1%      ;
+;     Processor 4            ;   1.1%      ;
+;     Processor 5            ;   1.0%      ;
+;     Processor 6            ;   0.5%      ;
++----------------------------+-------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Source Files Read                                                                                                                                           ;
++----------------------------------+-----------------+------------------------------+------------------------------------------------------------------------------------+---------+
+; File Name with User-Entered Path ; Used in Netlist ; File Type                    ; File Name with Absolute Path                                                       ; Library ;
++----------------------------------+-----------------+------------------------------+------------------------------------------------------------------------------------+---------+
+; VGA/VGA_Square.vhd               ; yes             ; User VHDL File               ; C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/VGA/VGA_Square.vhd         ;         ;
+; VGA/VGA_controller.vhd           ; yes             ; User VHDL File               ; C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/VGA/VGA_controller.vhd     ;         ;
+; CAD_VGA_Quartus.vhd              ; yes             ; User VHDL File               ; C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd        ;         ;
+; lpm_divide.tdf                   ; yes             ; Megafunction                 ; e:/alteraqurtus/quartus/libraries/megafunctions/lpm_divide.tdf                     ;         ;
+; abs_divider.inc                  ; yes             ; Megafunction                 ; e:/alteraqurtus/quartus/libraries/megafunctions/abs_divider.inc                    ;         ;
+; sign_div_unsign.inc              ; yes             ; Megafunction                 ; e:/alteraqurtus/quartus/libraries/megafunctions/sign_div_unsign.inc                ;         ;
+; aglobal251.inc                   ; yes             ; Megafunction                 ; e:/alteraqurtus/quartus/libraries/megafunctions/aglobal251.inc                     ;         ;
+; db/lpm_divide_c5m.tdf            ; yes             ; Auto-Generated Megafunction  ; C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/db/lpm_divide_c5m.tdf      ;         ;
+; db/sign_div_unsign_fnh.tdf       ; yes             ; Auto-Generated Megafunction  ; C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/db/sign_div_unsign_fnh.tdf ;         ;
+; db/alt_u_div_43f.tdf             ; yes             ; Auto-Generated Megafunction  ; C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/db/alt_u_div_43f.tdf       ;         ;
++----------------------------------+-----------------+------------------------------+------------------------------------------------------------------------------------+---------+
+
+
++------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Usage Summary                                  ;
++---------------------------------------------+--------------------------------+
+; Resource                                    ; Usage                          ;
++---------------------------------------------+--------------------------------+
+; Estimate of Logic utilization (ALMs needed) ; 13150                          ;
+;                                             ;                                ;
+; Combinational ALUT usage for logic          ; 19898                          ;
+;     -- 7 input functions                    ; 745                            ;
+;     -- 6 input functions                    ; 5652                           ;
+;     -- 5 input functions                    ; 2475                           ;
+;     -- 4 input functions                    ; 2376                           ;
+;     -- <=3 input functions                  ; 8650                           ;
+;                                             ;                                ;
+; Dedicated logic registers                   ; 234                            ;
+;                                             ;                                ;
+; I/O pins                                    ; 134                            ;
+;                                             ;                                ;
+; Total DSP Blocks                            ; 69                             ;
+;                                             ;                                ;
+; Maximum fan-out node                        ; VGA_Square:VGA_SQ|process_2~20 ;
+; Maximum fan-out                             ; 377                            ;
+; Total fan-out                               ; 84368                          ;
+; Average fan-out                             ; 4.12                           ;
++---------------------------------------------+--------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Analysis & Synthesis Resource Utilization by Entity                                                                                                                                                                                                                                                                          ;
++-------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+; Compilation Hierarchy Node                ; Combinational ALUTs ; Dedicated Logic Registers ; Block Memory Bits ; DSP Blocks ; Pins ; Virtual Pins ; Full Hierarchy Name                                                                                                                ; Entity Name         ; Library Name ;
++-------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+; |CAD_VGA_Quartus                          ; 19898 (0)           ; 234 (0)                   ; 0                 ; 69         ; 134  ; 0            ; |CAD_VGA_Quartus                                                                                                                   ; CAD_VGA_Quartus     ; work         ;
+;    |VGA_Square:VGA_SQ|                    ; 19688 (19194)       ; 211 (211)                 ; 0                 ; 69         ; 0    ; 0            ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ                                                                                                 ; VGA_Square          ; work         ;
+;       |lpm_divide:Mod0|                   ; 494 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|lpm_divide:Mod0                                                                                 ; lpm_divide          ; work         ;
+;          |lpm_divide_c5m:auto_generated|  ; 494 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|lpm_divide:Mod0|lpm_divide_c5m:auto_generated                                                   ; lpm_divide_c5m      ; work         ;
+;             |sign_div_unsign_fnh:divider| ; 494 (0)             ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|lpm_divide:Mod0|lpm_divide_c5m:auto_generated|sign_div_unsign_fnh:divider                       ; sign_div_unsign_fnh ; work         ;
+;                |alt_u_div_43f:divider|    ; 494 (494)           ; 0 (0)                     ; 0                 ; 0          ; 0    ; 0            ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|lpm_divide:Mod0|lpm_divide_c5m:auto_generated|sign_div_unsign_fnh:divider|alt_u_div_43f:divider ; alt_u_div_43f       ; work         ;
+;    |VGA_controller:VGA_Control|           ; 210 (210)           ; 23 (23)                   ; 0                 ; 0          ; 0    ; 0            ; |CAD_VGA_Quartus|VGA_controller:VGA_Control                                                                                        ; VGA_controller      ; work         ;
++-------------------------------------------+---------------------+---------------------------+-------------------+------------+------+--------------+------------------------------------------------------------------------------------------------------------------------------------+---------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++----------------------------------------------+
+; Analysis & Synthesis DSP Block Usage Summary ;
++-------------------------------+--------------+
+; Statistic                     ; Number Used  ;
++-------------------------------+--------------+
+; Two Independent 18x18         ; 32           ;
+; Independent 18x18 plus 36     ; 3            ;
+; Sum of two 18x18              ; 34           ;
+; Total number of DSP blocks    ; 69           ;
+;                               ;              ;
+; Fixed Point Signed Multiplier ; 103          ;
++-------------------------------+--------------+
+
+
+Encoding Type:  One-Hot
++----------------------------------------------------------------------------------------------+
+; State Machine - |CAD_VGA_Quartus|VGA_Square:VGA_SQ|game_state                                ;
++--------------------+-----------------+----------------+--------------------+-----------------+
+; Name               ; game_state.LOSE ; game_state.WIN ; game_state.PLAYING ; game_state.INIT ;
++--------------------+-----------------+----------------+--------------------+-----------------+
+; game_state.INIT    ; 0               ; 0              ; 0                  ; 0               ;
+; game_state.PLAYING ; 0               ; 0              ; 1                  ; 1               ;
+; game_state.WIN     ; 0               ; 1              ; 0                  ; 1               ;
+; game_state.LOSE    ; 1               ; 0              ; 0                  ; 1               ;
++--------------------+-----------------+----------------+--------------------+-----------------+
+
+
++------------------------------------------------------------+
+; Logic Cells Representing Combinational Loops               ;
++--------------------------------------------------------+---+
+; Logic Cell Name                                        ;   ;
++--------------------------------------------------------+---+
+; VGA_Square:VGA_SQ|Add190~0                             ;   ;
+; VGA_Square:VGA_SQ|Add256~0                             ;   ;
+; VGA_Square:VGA_SQ|Add321~0                             ;   ;
+; VGA_Square:VGA_SQ|Add385~0                             ;   ;
+; Number of logic cells representing combinational loops ; 4 ;
++--------------------------------------------------------+---+
+Note: All cells listed above may not be present at the end of synthesis due to various synthesis optimizations.
+
+
++------------------------------------------------------------------------------------------+
+; Registers Removed During Synthesis                                                       ;
++----------------------------------------+-------------------------------------------------+
+; Register name                          ; Reason for Removal                              ;
++----------------------------------------+-------------------------------------------------+
+; VGA_Square:VGA_SQ|chain_position[1..4] ; Merged with VGA_Square:VGA_SQ|chain_position[0] ;
+; VGA_Square:VGA_SQ|shooter_dx[4,5]      ; Merged with VGA_Square:VGA_SQ|shooter_dx[3]     ;
+; VGA_Square:VGA_SQ|shooter_dy[4,5]      ; Merged with VGA_Square:VGA_SQ|shooter_dy[3]     ;
+; VGA_Square:VGA_SQ|chain_position[0]    ; Stuck at GND due to stuck port data_in          ;
+; VGA_Square:VGA_SQ|game_state.LOSE      ; Stuck at GND due to stuck port data_in          ;
+; Total Number of Removed Registers = 10 ;                                                 ;
++----------------------------------------+-------------------------------------------------+
+
+
++------------------------------------------------------+
+; General Register Statistics                          ;
++----------------------------------------------+-------+
+; Statistic                                    ; Value ;
++----------------------------------------------+-------+
+; Total registers                              ; 234   ;
+; Number of registers using Synchronous Clear  ; 167   ;
+; Number of registers using Synchronous Load   ; 0     ;
+; Number of registers using Asynchronous Clear ; 22    ;
+; Number of registers using Asynchronous Load  ; 0     ;
+; Number of registers using Clock Enable       ; 138   ;
+; Number of registers using Preset             ; 0     ;
++----------------------------------------------+-------+
+
+
++---------------------------------------------------+
+; Inverted Register Statistics                      ;
++-----------------------------------------+---------+
+; Inverted Register                       ; Fan out ;
++-----------------------------------------+---------+
+; VGA_Square:VGA_SQ|pseudo_rand[0]        ; 4       ;
+; VGA_Square:VGA_SQ|shoot_angle[4]        ; 26      ;
+; VGA_Square:VGA_SQ|shooter_ball_x[8]     ; 36      ;
+; VGA_Square:VGA_SQ|shooter_ball_x[6]     ; 36      ;
+; VGA_Square:VGA_SQ|shooter_ball_y[6]     ; 35      ;
+; VGA_Square:VGA_SQ|shooter_ball_y[1]     ; 35      ;
+; VGA_Square:VGA_SQ|shooter_ball_y[7]     ; 35      ;
+; VGA_Square:VGA_SQ|shooter_ball_y[8]     ; 35      ;
+; VGA_Square:VGA_SQ|key_prev[2]           ; 1       ;
+; VGA_Square:VGA_SQ|key_prev[0]           ; 1       ;
+; VGA_Square:VGA_SQ|key_prev[1]           ; 1       ;
+; Total number of inverted registers = 11 ;         ;
++-----------------------------------------+---------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Multiplexer Restructuring Statistics (Restructuring Performed)                                                                                                         ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------+
+; Multiplexer Inputs ; Bus Width ; Baseline Area ; Area if Restructured ; Saving if Restructured ; Registered ; Example Multiplexer Output                               ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------+
+; 3:1                ; 16 bits   ; 32 LEs        ; 0 LEs                ; 32 LEs                 ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|shooter_ball_y[10]    ;
+; 4:1                ; 27 bits   ; 54 LEs        ; 0 LEs                ; 54 LEs                 ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|spawn_clock[4]        ;
+; 35:1               ; 2 bits    ; 46 LEs        ; 0 LEs                ; 46 LEs                 ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|shooter_ball_color[1] ;
+; 35:1               ; 8 bits    ; 184 LEs       ; 168 LEs              ; 16 LEs                 ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|balls_destroyed[2]    ;
+; 70:1               ; 2 bits    ; 92 LEs        ; 46 LEs               ; 46 LEs                 ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|chain_length[1]       ;
+; 78:1               ; 2 bits    ; 104 LEs       ; 88 LEs               ; 16 LEs                 ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[8][0]      ;
+; 86:1               ; 2 bits    ; 114 LEs       ; 88 LEs               ; 26 LEs                 ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[16][1]     ;
+; 94:1               ; 2 bits    ; 124 LEs       ; 88 LEs               ; 36 LEs                 ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[24][0]     ;
+; 266:1              ; 2 bits    ; 354 LEs       ; 344 LEs              ; 10 LEs                 ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[4][0]      ;
+; 274:1              ; 2 bits    ; 364 LEs       ; 344 LEs              ; 20 LEs                 ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[12][1]     ;
+; 282:1              ; 2 bits    ; 376 LEs       ; 344 LEs              ; 32 LEs                 ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[20][1]     ;
+; 290:1              ; 2 bits    ; 386 LEs       ; 344 LEs              ; 42 LEs                 ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[28][1]     ;
+; 524:1              ; 2 bits    ; 698 LEs       ; 686 LEs              ; 12 LEs                 ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[6][0]      ;
+; 528:1              ; 2 bits    ; 704 LEs       ; 686 LEs              ; 18 LEs                 ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[10][1]     ;
+; 532:1              ; 2 bits    ; 708 LEs       ; 686 LEs              ; 22 LEs                 ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[14][1]     ;
+; 536:1              ; 2 bits    ; 714 LEs       ; 686 LEs              ; 28 LEs                 ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[18][1]     ;
+; 540:1              ; 2 bits    ; 720 LEs       ; 686 LEs              ; 34 LEs                 ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[22][0]     ;
+; 544:1              ; 2 bits    ; 724 LEs       ; 686 LEs              ; 38 LEs                 ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[26][1]     ;
+; 548:1              ; 2 bits    ; 730 LEs       ; 686 LEs              ; 44 LEs                 ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[30][1]     ;
+; 1033:1             ; 2 bits    ; 1376 LEs      ; 44 LEs               ; 1332 LEs               ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[3][0]      ;
+; 1035:1             ; 2 bits    ; 1380 LEs      ; 44 LEs               ; 1336 LEs               ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[5][1]      ;
+; 1037:1             ; 2 bits    ; 1382 LEs      ; 44 LEs               ; 1338 LEs               ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[7][1]      ;
+; 1039:1             ; 2 bits    ; 1384 LEs      ; 44 LEs               ; 1340 LEs               ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[9][1]      ;
+; 1041:1             ; 2 bits    ; 1388 LEs      ; 44 LEs               ; 1344 LEs               ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[11][1]     ;
+; 1043:1             ; 2 bits    ; 1390 LEs      ; 44 LEs               ; 1346 LEs               ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[13][1]     ;
+; 1045:1             ; 2 bits    ; 1392 LEs      ; 44 LEs               ; 1348 LEs               ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[15][1]     ;
+; 1047:1             ; 2 bits    ; 1396 LEs      ; 44 LEs               ; 1352 LEs               ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[17][1]     ;
+; 1049:1             ; 2 bits    ; 1398 LEs      ; 44 LEs               ; 1354 LEs               ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[19][1]     ;
+; 1051:1             ; 2 bits    ; 1400 LEs      ; 44 LEs               ; 1356 LEs               ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[21][0]     ;
+; 1053:1             ; 2 bits    ; 1404 LEs      ; 44 LEs               ; 1360 LEs               ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[23][0]     ;
+; 1055:1             ; 2 bits    ; 1406 LEs      ; 44 LEs               ; 1362 LEs               ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[25][0]     ;
+; 1057:1             ; 2 bits    ; 1408 LEs      ; 44 LEs               ; 1364 LEs               ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[27][0]     ;
+; 1059:1             ; 2 bits    ; 1412 LEs      ; 44 LEs               ; 1368 LEs               ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[29][0]     ;
+; 1061:1             ; 2 bits    ; 1414 LEs      ; 44 LEs               ; 1370 LEs               ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain[31][0]     ;
+; 3:1                ; 6 bits    ; 12 LEs        ; 6 LEs                ; 6 LEs                  ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|shooter_ball_y[8]     ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 3:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux9                  ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux73                 ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux137                ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux200                ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux264                ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux328                ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux392                ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux457                ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux521                ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux584                ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux649                ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux713                ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux776                ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux840                ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux904                ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux968                ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux1032               ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux1097               ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux1160               ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux1225               ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux1289               ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux1353               ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux1417               ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux1481               ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux1545               ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux1608               ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux1672               ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux1737               ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux1800               ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux1864               ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux1992               ;
+; 4:1                ; 8 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|Mux1929               ;
+; 3:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 4:1                ; 2 bits    ; 4 LEs         ; 4 LEs                ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 4:1                ; 4 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 5:1                ; 2 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 5:1                ; 2 bits    ; 6 LEs         ; 6 LEs                ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 5:1                ; 3 bits    ; 9 LEs         ; 9 LEs                ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 6:1                ; 2 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 6:1                ; 3 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 7:1                ; 4 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 7:1                ; 4 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 7:1                ; 2 bits    ; 8 LEs         ; 8 LEs                ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 7:1                ; 3 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 8:1                ; 3 bits    ; 15 LEs        ; 15 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 9:1                ; 2 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 9:1                ; 2 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 9:1                ; 2 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 10:1               ; 2 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 10:1               ; 2 bits    ; 12 LEs        ; 12 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 11:1               ; 2 bits    ; 14 LEs        ; 14 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 11:1               ; 2 bits    ; 14 LEs        ; 14 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 11:1               ; 2 bits    ; 14 LEs        ; 14 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 12:1               ; 2 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 12:1               ; 2 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 12:1               ; 2 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 13:1               ; 2 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 13:1               ; 2 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 13:1               ; 2 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 13:1               ; 2 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 13:1               ; 2 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 13:1               ; 3 bits    ; 24 LEs        ; 24 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 13:1               ; 2 bits    ; 16 LEs        ; 16 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 14:1               ; 2 bits    ; 18 LEs        ; 18 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 14:1               ; 2 bits    ; 18 LEs        ; 18 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 15:1               ; 3 bits    ; 30 LEs        ; 30 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 15:1               ; 3 bits    ; 30 LEs        ; 30 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 15:1               ; 2 bits    ; 20 LEs        ; 20 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 15:1               ; 2 bits    ; 20 LEs        ; 20 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 15:1               ; 2 bits    ; 20 LEs        ; 20 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 16:1               ; 2 bits    ; 20 LEs        ; 20 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 17:1               ; 2 bits    ; 22 LEs        ; 22 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 17:1               ; 2 bits    ; 22 LEs        ; 22 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 17:1               ; 2 bits    ; 22 LEs        ; 22 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 18:1               ; 2 bits    ; 24 LEs        ; 24 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 19:1               ; 2 bits    ; 24 LEs        ; 24 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 19:1               ; 2 bits    ; 24 LEs        ; 24 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 20:1               ; 2 bits    ; 26 LEs        ; 26 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 20:1               ; 2 bits    ; 26 LEs        ; 26 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 21:1               ; 2 bits    ; 28 LEs        ; 28 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 21:1               ; 2 bits    ; 28 LEs        ; 28 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 22:1               ; 2 bits    ; 28 LEs        ; 28 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 23:1               ; 4 bits    ; 60 LEs        ; 60 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 23:1               ; 4 bits    ; 60 LEs        ; 60 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 23:1               ; 2 bits    ; 30 LEs        ; 30 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 25:1               ; 2 bits    ; 32 LEs        ; 32 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 25:1               ; 2 bits    ; 32 LEs        ; 32 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 26:1               ; 2 bits    ; 34 LEs        ; 34 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 27:1               ; 2 bits    ; 36 LEs        ; 36 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 27:1               ; 2 bits    ; 36 LEs        ; 36 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 28:1               ; 2 bits    ; 36 LEs        ; 36 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 28:1               ; 2 bits    ; 36 LEs        ; 36 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 29:1               ; 2 bits    ; 38 LEs        ; 38 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 38:1               ; 2 bits    ; 50 LEs        ; 50 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_controller:VGA_Control|RED[1]       ;
+; 38:1               ; 3 bits    ; 75 LEs        ; 75 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_controller:VGA_Control|GREEN[0]     ;
+; 39:1               ; 3 bits    ; 78 LEs        ; 78 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_controller:VGA_Control|GREEN[3]     ;
+; 67:1               ; 4 bits    ; 176 LEs       ; 88 LEs               ; 88 LEs                 ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|chain_length          ;
+; 68:1               ; 2 bits    ; 90 LEs        ; 88 LEs               ; 2 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|ball_chain            ;
+; 5:1                ; 5 bits    ; 15 LEs        ; 5 LEs                ; 10 LEs                 ; Yes        ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|shoot_angle[0]        ;
+; 29:1               ; 2 bits    ; 38 LEs        ; 38 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
+; 30:1               ; 2 bits    ; 40 LEs        ; 40 LEs               ; 0 LEs                  ; No         ; |CAD_VGA_Quartus|VGA_Square:VGA_SQ|process_2             ;
++--------------------+-----------+---------------+----------------------+------------------------+------------+----------------------------------------------------------+
+
+
++------------------------------------------------------------------------------------+
+; Parameter Settings for Inferred Entity Instance: VGA_Square:VGA_SQ|lpm_divide:Mod0 ;
++------------------------+----------------+------------------------------------------+
+; Parameter Name         ; Value          ; Type                                     ;
++------------------------+----------------+------------------------------------------+
+; LPM_WIDTHN             ; 26             ; Untyped                                  ;
+; LPM_WIDTHD             ; 26             ; Untyped                                  ;
+; LPM_NREPRESENTATION    ; UNSIGNED       ; Untyped                                  ;
+; LPM_DREPRESENTATION    ; UNSIGNED       ; Untyped                                  ;
+; LPM_PIPELINE           ; 0              ; Untyped                                  ;
+; LPM_REMAINDERPOSITIVE  ; TRUE           ; Untyped                                  ;
+; MAXIMIZE_SPEED         ; 5              ; Untyped                                  ;
+; CBXI_PARAMETER         ; lpm_divide_c5m ; Untyped                                  ;
+; CARRY_CHAIN            ; MANUAL         ; Untyped                                  ;
+; OPTIMIZE_FOR_SPEED     ; 5              ; Untyped                                  ;
+; AUTO_CARRY_CHAINS      ; ON             ; AUTO_CARRY                               ;
+; IGNORE_CARRY_BUFFERS   ; OFF            ; IGNORE_CARRY                             ;
+; AUTO_CASCADE_CHAINS    ; ON             ; AUTO_CASCADE                             ;
+; IGNORE_CASCADE_BUFFERS ; OFF            ; IGNORE_CASCADE                           ;
++------------------------+----------------+------------------------------------------+
+Note: In order to hide this table in the UI and the text report file, please set the "Show Parameter Settings in Synthesis Report" option in "Analysis and Synthesis Settings -> More Settings" to "Off".
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
++-----------------------+-----------------------------+
+; arriav_ff             ; 234                         ;
+;     CLR SCLR          ; 11                          ;
+;     ENA               ; 52                          ;
+;     ENA CLR SCLR      ; 11                          ;
+;     ENA SCLR          ; 75                          ;
+;     SCLR              ; 70                          ;
+;     plain             ; 15                          ;
+; arriav_io_obuf        ; 26                          ;
+; arriav_lcell_comb     ; 19903                       ;
+;     arith             ; 4705                        ;
+;         0 data inputs ; 231                         ;
+;         1 data inputs ; 2482                        ;
+;         2 data inputs ; 1007                        ;
+;         3 data inputs ; 138                         ;
+;         4 data inputs ; 546                         ;
+;         5 data inputs ; 301                         ;
+;     extend            ; 745                         ;
+;         7 data inputs ; 745                         ;
+;     normal            ; 14189                       ;
+;         0 data inputs ; 2                           ;
+;         1 data inputs ; 6                           ;
+;         2 data inputs ; 1483                        ;
+;         3 data inputs ; 3042                        ;
+;         4 data inputs ; 1830                        ;
+;         5 data inputs ; 2174                        ;
+;         6 data inputs ; 5652                        ;
+;     shared            ; 264                         ;
+;         0 data inputs ; 9                           ;
+;         1 data inputs ; 249                         ;
+;         2 data inputs ; 6                           ;
+; arriav_mac            ; 69                          ;
+; boundary_port         ; 134                         ;
+;                       ;                             ;
+; Max LUT depth         ; 36.50                       ;
+; Average LUT depth     ; 21.18                       ;
++-----------------------+-----------------------------+
+
+
++-------------------------------+
+; Elapsed Time Per Partition    ;
++----------------+--------------+
+; Partition Name ; Elapsed Time ;
++----------------+--------------+
+; Top            ; 00:07:18     ;
++----------------+--------------+
+
+
++-------------------------------+
+; Analysis & Synthesis Messages ;
++-------------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Processing started: Wed Feb 11 00:52:42 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off CAD_VGA_Quartus -c CAD_VGA_Quartus
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 6 of the 6 processors detected
+Info (12021): Found 2 design units, including 1 entities, in source file vga/vga_square.vhd
+    Info (12022): Found design unit 1: VGA_Square-Behavioral File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/VGA/VGA_Square.vhd Line: 28
+    Info (12023): Found entity 1: VGA_Square File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/VGA/VGA_Square.vhd Line: 10
+Info (12021): Found 2 design units, including 1 entities, in source file vga/vga_controller.vhd
+    Info (12022): Found design unit 1: VGA_controller-Behavioral File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/VGA/VGA_controller.vhd Line: 40
+    Info (12023): Found entity 1: VGA_controller File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/VGA/VGA_controller.vhd Line: 26
+Info (12021): Found 2 design units, including 1 entities, in source file cad_vga_quartus.vhd
+    Info (12022): Found design unit 1: CAD_VGA_Quartus-CAD_VGA_Quartus File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 73
+    Info (12023): Found entity 1: CAD_VGA_Quartus File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 12
+Info (12127): Elaborating entity "CAD_VGA_Quartus" for the top level hierarchy
+Warning (10541): VHDL Signal Declaration warning at CAD_VGA_Quartus.vhd(39): used implicit default value for signal "DRAM_ADDR" because signal was never assigned a value or an explicit default value. Use of implicit default value may introduce unintended design optimizations. File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 39
+Warning (10541): VHDL Signal Declaration warning at CAD_VGA_Quartus.vhd(40): used implicit default value for signal "DRAM_BA" because signal was never assigned a value or an explicit default value. Use of implicit default value may introduce unintended design optimizations. File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 40
+Warning (10541): VHDL Signal Declaration warning at CAD_VGA_Quartus.vhd(41): used implicit default value for signal "DRAM_CAS_N" because signal was never assigned a value or an explicit default value. Use of implicit default value may introduce unintended design optimizations. File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 41
+Warning (10541): VHDL Signal Declaration warning at CAD_VGA_Quartus.vhd(42): used implicit default value for signal "DRAM_CKE" because signal was never assigned a value or an explicit default value. Use of implicit default value may introduce unintended design optimizations. File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 42
+Warning (10541): VHDL Signal Declaration warning at CAD_VGA_Quartus.vhd(43): used implicit default value for signal "DRAM_CLK" because signal was never assigned a value or an explicit default value. Use of implicit default value may introduce unintended design optimizations. File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 43
+Warning (10541): VHDL Signal Declaration warning at CAD_VGA_Quartus.vhd(44): used implicit default value for signal "DRAM_CS_N" because signal was never assigned a value or an explicit default value. Use of implicit default value may introduce unintended design optimizations. File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 44
+Warning (10541): VHDL Signal Declaration warning at CAD_VGA_Quartus.vhd(46): used implicit default value for signal "DRAM_LDQM" because signal was never assigned a value or an explicit default value. Use of implicit default value may introduce unintended design optimizations. File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 46
+Warning (10541): VHDL Signal Declaration warning at CAD_VGA_Quartus.vhd(47): used implicit default value for signal "DRAM_RAS_N" because signal was never assigned a value or an explicit default value. Use of implicit default value may introduce unintended design optimizations. File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 47
+Warning (10541): VHDL Signal Declaration warning at CAD_VGA_Quartus.vhd(48): used implicit default value for signal "DRAM_UDQM" because signal was never assigned a value or an explicit default value. Use of implicit default value may introduce unintended design optimizations. File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 48
+Warning (10541): VHDL Signal Declaration warning at CAD_VGA_Quartus.vhd(49): used implicit default value for signal "DRAM_WE_N" because signal was never assigned a value or an explicit default value. Use of implicit default value may introduce unintended design optimizations. File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 49
+Warning (10541): VHDL Signal Declaration warning at CAD_VGA_Quartus.vhd(52): used implicit default value for signal "SD_CLK" because signal was never assigned a value or an explicit default value. Use of implicit default value may introduce unintended design optimizations. File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 52
+Info (12128): Elaborating entity "VGA_controller" for hierarchy "VGA_controller:VGA_Control" File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 145
+Info (12128): Elaborating entity "VGA_Square" for hierarchy "VGA_Square:VGA_SQ" File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 160
+Warning (10036): Verilog HDL or VHDL warning at VGA_Square.vhd(326): object "match_color" assigned a value but never read File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/VGA/VGA_Square.vhd Line: 326
+Warning (10445): VHDL Subtype or Type Declaration warning at VGA_Square.vhd(403): subtype or type has null range File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/VGA/VGA_Square.vhd Line: 403
+Warning (10445): VHDL Subtype or Type Declaration warning at VGA_Square.vhd(428): subtype or type has null range File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/VGA/VGA_Square.vhd Line: 428
+Warning (10037): Verilog HDL or VHDL warning at VGA_Square.vhd(533): conditional expression evaluates to a constant File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/VGA/VGA_Square.vhd Line: 533
+Info (278001): Inferred 1 megafunctions from design logic
+    Info (278004): Inferred divider/modulo megafunction ("lpm_divide") from the following logic: "VGA_Square:VGA_SQ|Mod0" File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/VGA/VGA_Square.vhd Line: 385
+Info (12130): Elaborated megafunction instantiation "VGA_Square:VGA_SQ|lpm_divide:Mod0" File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/VGA/VGA_Square.vhd Line: 385
+Info (12133): Instantiated megafunction "VGA_Square:VGA_SQ|lpm_divide:Mod0" with the following parameter: File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/VGA/VGA_Square.vhd Line: 385
+    Info (12134): Parameter "LPM_WIDTHN" = "26"
+    Info (12134): Parameter "LPM_WIDTHD" = "26"
+    Info (12134): Parameter "LPM_NREPRESENTATION" = "UNSIGNED"
+    Info (12134): Parameter "LPM_DREPRESENTATION" = "UNSIGNED"
+Info (12021): Found 1 design units, including 1 entities, in source file db/lpm_divide_c5m.tdf
+    Info (12023): Found entity 1: lpm_divide_c5m File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/db/lpm_divide_c5m.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/sign_div_unsign_fnh.tdf
+    Info (12023): Found entity 1: sign_div_unsign_fnh File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/db/sign_div_unsign_fnh.tdf Line: 25
+Info (12021): Found 1 design units, including 1 entities, in source file db/alt_u_div_43f.tdf
+    Info (12023): Found entity 1: alt_u_div_43f File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/db/alt_u_div_43f.tdf Line: 23
+Warning (13039): The following bidirectional pins have no drivers
+    Warning (13040): bidirectional pin "CLOCK4_50" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 18
+    Warning (13040): bidirectional pin "DRAM_DQ[0]" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 45
+    Warning (13040): bidirectional pin "DRAM_DQ[1]" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 45
+    Warning (13040): bidirectional pin "DRAM_DQ[2]" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 45
+    Warning (13040): bidirectional pin "DRAM_DQ[3]" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 45
+    Warning (13040): bidirectional pin "DRAM_DQ[4]" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 45
+    Warning (13040): bidirectional pin "DRAM_DQ[5]" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 45
+    Warning (13040): bidirectional pin "DRAM_DQ[6]" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 45
+    Warning (13040): bidirectional pin "DRAM_DQ[7]" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 45
+    Warning (13040): bidirectional pin "DRAM_DQ[8]" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 45
+    Warning (13040): bidirectional pin "DRAM_DQ[9]" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 45
+    Warning (13040): bidirectional pin "DRAM_DQ[10]" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 45
+    Warning (13040): bidirectional pin "DRAM_DQ[11]" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 45
+    Warning (13040): bidirectional pin "DRAM_DQ[12]" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 45
+    Warning (13040): bidirectional pin "DRAM_DQ[13]" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 45
+    Warning (13040): bidirectional pin "DRAM_DQ[14]" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 45
+    Warning (13040): bidirectional pin "DRAM_DQ[15]" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 45
+    Warning (13040): bidirectional pin "SD_CMD" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 53
+    Warning (13040): bidirectional pin "SD_DATA[0]" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 54
+    Warning (13040): bidirectional pin "SD_DATA[1]" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 54
+    Warning (13040): bidirectional pin "SD_DATA[2]" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 54
+    Warning (13040): bidirectional pin "SD_DATA[3]" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 54
+    Warning (13040): bidirectional pin "PS2_CLK" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 57
+    Warning (13040): bidirectional pin "PS2_CLK2" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 58
+    Warning (13040): bidirectional pin "PS2_DAT" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 59
+    Warning (13040): bidirectional pin "PS2_DAT2" has no driver File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 60
+Warning (13024): Output pins are stuck at VCC or GND
+    Warning (13410): Pin "HEX0[0]" is stuck at VCC File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 25
+    Warning (13410): Pin "HEX0[1]" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 25
+    Warning (13410): Pin "HEX0[2]" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 25
+    Warning (13410): Pin "HEX0[5]" is stuck at VCC File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 25
+    Warning (13410): Pin "HEX1[1]" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 26
+    Warning (13410): Pin "HEX1[2]" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 26
+    Warning (13410): Pin "HEX1[5]" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 26
+    Warning (13410): Pin "HEX4[0]" is stuck at VCC File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 29
+    Warning (13410): Pin "HEX4[1]" is stuck at VCC File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 29
+    Warning (13410): Pin "HEX4[2]" is stuck at VCC File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 29
+    Warning (13410): Pin "HEX4[3]" is stuck at VCC File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 29
+    Warning (13410): Pin "HEX4[4]" is stuck at VCC File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 29
+    Warning (13410): Pin "HEX4[5]" is stuck at VCC File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 29
+    Warning (13410): Pin "HEX4[6]" is stuck at VCC File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 29
+    Warning (13410): Pin "HEX5[0]" is stuck at VCC File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 30
+    Warning (13410): Pin "HEX5[1]" is stuck at VCC File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 30
+    Warning (13410): Pin "HEX5[2]" is stuck at VCC File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 30
+    Warning (13410): Pin "HEX5[3]" is stuck at VCC File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 30
+    Warning (13410): Pin "HEX5[4]" is stuck at VCC File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 30
+    Warning (13410): Pin "HEX5[5]" is stuck at VCC File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 30
+    Warning (13410): Pin "HEX5[6]" is stuck at VCC File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 30
+    Warning (13410): Pin "DRAM_ADDR[0]" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 39
+    Warning (13410): Pin "DRAM_ADDR[1]" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 39
+    Warning (13410): Pin "DRAM_ADDR[2]" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 39
+    Warning (13410): Pin "DRAM_ADDR[3]" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 39
+    Warning (13410): Pin "DRAM_ADDR[4]" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 39
+    Warning (13410): Pin "DRAM_ADDR[5]" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 39
+    Warning (13410): Pin "DRAM_ADDR[6]" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 39
+    Warning (13410): Pin "DRAM_ADDR[7]" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 39
+    Warning (13410): Pin "DRAM_ADDR[8]" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 39
+    Warning (13410): Pin "DRAM_ADDR[9]" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 39
+    Warning (13410): Pin "DRAM_ADDR[10]" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 39
+    Warning (13410): Pin "DRAM_ADDR[11]" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 39
+    Warning (13410): Pin "DRAM_ADDR[12]" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 39
+    Warning (13410): Pin "DRAM_BA[0]" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 40
+    Warning (13410): Pin "DRAM_BA[1]" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 40
+    Warning (13410): Pin "DRAM_CAS_N" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 41
+    Warning (13410): Pin "DRAM_CKE" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 42
+    Warning (13410): Pin "DRAM_CLK" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 43
+    Warning (13410): Pin "DRAM_CS_N" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 44
+    Warning (13410): Pin "DRAM_LDQM" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 46
+    Warning (13410): Pin "DRAM_RAS_N" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 47
+    Warning (13410): Pin "DRAM_UDQM" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 48
+    Warning (13410): Pin "DRAM_WE_N" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 49
+    Warning (13410): Pin "SD_CLK" is stuck at GND File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 52
+Info (286030): Timing-Driven Synthesis is running
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Warning (21074): Design contains 13 input pin(s) that do not drive logic
+    Warning (15610): No output dependent on input pin "CLOCK_50" File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 15
+    Warning (15610): No output dependent on input pin "CLOCK2_50" File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 16
+    Warning (15610): No output dependent on input pin "Key[3]" File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 22
+    Warning (15610): No output dependent on input pin "SW[0]" File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 36
+    Warning (15610): No output dependent on input pin "SW[1]" File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 36
+    Warning (15610): No output dependent on input pin "SW[2]" File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 36
+    Warning (15610): No output dependent on input pin "SW[3]" File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 36
+    Warning (15610): No output dependent on input pin "SW[4]" File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 36
+    Warning (15610): No output dependent on input pin "SW[5]" File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 36
+    Warning (15610): No output dependent on input pin "SW[6]" File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 36
+    Warning (15610): No output dependent on input pin "SW[7]" File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 36
+    Warning (15610): No output dependent on input pin "SW[8]" File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 36
+    Warning (15610): No output dependent on input pin "SW[9]" File: C:/Users/Acer/Downloads/CAD_VGA_Quartus/CAD_VGA_Quartus/CAD_VGA_Quartus.vhd Line: 36
+Info (21057): Implemented 20133 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 18 input pins
+    Info (21059): Implemented 90 output pins
+    Info (21060): Implemented 26 bidirectional pins
+    Info (21061): Implemented 19930 logic cells
+    Info (21062): Implemented 69 DSP elements
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 103 warnings
+    Info: Peak virtual memory: 5232 megabytes
+    Info: Processing ended: Wed Feb 11 01:00:18 2026
+    Info: Elapsed time: 00:07:36
+    Info: Total CPU time (on all processors): 00:07:58
+
+
