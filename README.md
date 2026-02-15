@@ -307,51 +307,7 @@ x(30 downto 0) & (x(0) xnor x(1) xnor x(21) xnor x(31))
 - **Chain Movement**: ~2 seconds (100M clock cycles) - commented out in current version
 - **Shooter Update**: Every frame (~16.7ms @ 60Hz)
 
-## 🌟 Bonus Features
 
-### 1. Special Power Balls
-Two types of power-up balls that appear after destroying a certain number of regular balls:
-
-#### Radius Bomb Ball
-- **Trigger**: Every 5 balls destroyed
-- **Effect**: Destroys all balls within radius of 3 positions
-- **Visual**: Distinct color/pattern
-
-#### Line Destruction Ball  
-- **Trigger**: Every 10 balls destroyed
-- **Effect**: Destroys 6 balls behind the impact point
-- **Visual**: Different special indicator
-
-Implementation requires:
-```vhdl
-- Ball type enumeration (NORMAL, RADIUS_BOMB, LINE_DESTROY)
-- Special collision handling logic
-- Power-up award tracking
-```
-
-### 2. Random Path Generation
-Generate a unique closed path at each reset:
-
-```vhdl
--- Use LFSR output to create randomized control points
--- Ensure path remains closed and within screen bounds
--- Interpolate smooth curves between control points
-```
-
-**Note:** Current implementation uses fixed oval path. Random generation can be added by modifying `init_path_x/y` functions with LFSR-based offsets.
-
-## 👥 Development Team
-
-**University of Guilan - Computer Engineering Department**  
-**Computer-Aided Design Course - Fall 2025**
-
-Instructors:
-- Ahmadreza Hosseini
-- Mohammad Eisazadeh
-- Behraz Fereshteh Saniei
-- Mahak Mohammadi
-- Pouria Nobakht
-- Mehdi Aminian
 
 ## 📄 License
 
@@ -365,65 +321,10 @@ All rights reserved for educational purposes.
 - [VHDL Tutorial](https://www.nandland.com/)
 - [Quartus Prime Documentation](https://www.intel.com/content/www/us/en/software/programmable/quartus-prime/overview.html)
 
-## 📝 Notes
 
-### Important Reminders
-1. **All team members** must understand all parts of the project
-2. **No excuse** for "not knowing because of division of labor"
-3. **Do not modify** the main port structure of provided VGA files
-4. **Keep** original Pin Assignment configurations
-5. **Test thoroughly** before final submission
-6. **Both students** must be present for in-person demonstration
 
-### Submission Requirements
-- Submit as single ZIP file: `Name1_Name2_CADProject.zip`
-- Include all Quartus project folders
-- Include project report
-- In-person demo required (date TBD: ~January 26)
-- Upload to Dropbox before deadline
 
-## 🐛 Troubleshooting
-
-### Common Issues
-
-**VGA display not working:**
-- Check VGA cable connection
-- Verify monitor supports 640×480 @ 60Hz
-- Check pin assignments in `.qsf` file
-- Ensure clock is properly divided to 25MHz
-
-**USB Blaster not detected:**
-- Install Altera USB Blaster driver
-- Try different USB ports
-- Check board power switch
-- Verify USB cable supports data transfer
-
-**Compilation errors:**
-- Check VHDL syntax
-- Verify all files are added to project
-- Check library declarations
-- Review error messages in Messages window
-
-**Game not responding to buttons:**
-- Remember buttons are active LOW on DE0-CV
-- Check debouncing if buttons are noisy
-- Verify pin assignments for KEY ports
-
-## 🎓 Learning Outcomes
-
-By completing this project, students will learn:
-- FPGA design flow with Quartus/ISE
-- VHDL RTL coding for complex systems
-- VGA timing and display interfacing
-- Finite state machine design
-- Real-time game logic implementation
-- Hardware resource optimization
-- Clock domain management
-- Pin constraint configuration
-- FPGA programming and debugging
-
----
 
 **Good luck and have fun! 🦋🎮**
 
-*For questions or issues, please contact the course instructors.*
+
